@@ -70,4 +70,25 @@ public class HeapTest {
 
         assertThrows(NullPointerException.class, () -> testHeap.pop());
     }
+
+    @Test
+    public void testPeek() {
+        Heap testHeap = new Heap(new ArrayList<>(List.of(0, 1, 2, 3, 4, 5, 6, 7)));
+
+        assertEquals(0, testHeap.peek());
+    }
+
+    @Test
+    public void testPeekSingle() {
+        Heap testHeap = new Heap(new ArrayList<>(List.of(1)));
+
+        assertEquals(1, testHeap.peek());
+    }
+
+    @Test
+    public void testPeekEmpty() {
+        Heap testHeap = new Heap();
+
+        assertThrows(NullPointerException.class, () -> testHeap.peek());
+    }
 }

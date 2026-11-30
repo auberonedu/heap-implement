@@ -109,6 +109,8 @@ public class Heap {
     }
 
     public int peek() {
+        if (size == 0) throw new NullPointerException();
+        
         return items.get(0);
     }
 
