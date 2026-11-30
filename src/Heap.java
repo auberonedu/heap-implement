@@ -28,7 +28,7 @@ import java.util.List;
 public class Heap {
 
     // initialize size, arraylist
-    int size;
+    private int size;
     private ArrayList<Integer> items;
 
     // constructors
@@ -42,8 +42,8 @@ public class Heap {
 
         this.items.addAll(items);
         Collections.sort(this.items);
-        
-        this.size = items.size();
+
+        this.size = this.items.size();
     }
 
     // methods
@@ -74,13 +74,12 @@ public class Heap {
             throw new NullPointerException();
         }
 
-        // grab + remove last item
-        int last = items.getLast();
-
         // save popped val, move last item to top of heap
         int popped = items.get(0);
 
-        items.removeLast();
+        // grab + remove last item
+        int last = items.removeLast();
+
         size--;
 
         if (size == 0) return popped;
@@ -92,22 +91,29 @@ public class Heap {
         while ((2 * index + 1 < items.size() && last > items.get(2 * index + 1)) || 
                (2 * index + 2 < items.size() && last > items.get(2 * index + 2))) {
             
-                if (2 * index + 1 <= items.size()) {
+                if (2 * index + 2 >= items.size()) {
 
-                    // Swap values
-                    Collections.swap(items, index, 2 * index + 1);
-
-                    // Update index
-                    index = 2 * index + 2;
-                   
-                  
-                    
-                } else {
                     // Swap values
                     Collections.swap(items, index, 2 * index + 1);
 
                     // Update index
                     index = 2 * index + 1;
+                    
+                } else {
+
+                    if (items.get(2 * index + 1) < items.get(2 * index + 2)) {
+                        // Swap values
+                        Collections.swap(items, index, 2 * index + 1);
+
+                        // Update index
+                        index = 2 * index + 1;
+                    } else {
+                        // Swap values
+                        Collections.swap(items, index, 2 * index + 2);
+
+                        // Update index
+                        index = 2 * index + 2;
+                    }
                 }
             }
 

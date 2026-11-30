@@ -36,12 +36,10 @@ public class HeapTest {
         ArrayList<Integer> list = new ArrayList<>(List.of(0, 1, 2, 3, 4, 5, 6));
         Heap testHeap = new Heap(list);
 
-        Heap testHeap2 = new Heap(new ArrayList<>(List.of(0, 1, 2, 2, 4, 5, 6, 3)));
-
         testHeap.add(2);
 
-        assertEquals(testHeap.get(3), testHeap2.get(3));
-        assertEquals(testHeap.get(7), testHeap2.get(7));
+        assertEquals(2, testHeap.get(3));
+        assertEquals(3, testHeap.get(7));
     }
 
     @Test
