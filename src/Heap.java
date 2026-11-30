@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.Collections;
+
 /**
  * A min-heap. 
  * 
@@ -23,4 +26,60 @@
  */
 public class Heap {
 
+    // initialize size, arraylist
+    int size;
+    private ArrayList<Integer> items;
+
+    // constructors
+    public Heap() {
+        this.items = new ArrayList<Integer>();
+        this.size = 0;
+    }
+
+    public Heap(ArrayList<Integer> items) {
+        this.items = items;
+        this.size = items.size();
+    }
+
+    // methods
+
+    public int get(int index) {
+        return items.get(index);
+    }
+
+    public void add(int val) {
+        size++;
+        items.add(val);
+
+        int valIndex = size - 1;
+        int newIndex = (size - 1) / 2;
+
+        while (items.get(newIndex) > val) {
+
+            Collections.swap(items, valIndex, newIndex);
+
+            valIndex = newIndex;
+            newIndex = (valIndex - 1) / 2;
+            
+        }
+    }
+
+    public int pop() {
+        // grab + remove last item
+        int removed = items.getLast();
+        items.removeLast();
+
+        // save popped val, move last item to top of heap
+        int popped = items.get(0);
+        items.add(0, removed);
+
+        int index = 0;
+
+        while (items.get(index) > items.get(2 * index + 1) || items.get(index) > items.get(2 * index + 2)) {
+            
+        }
+        
+
+        return popped;
+    }
 }
