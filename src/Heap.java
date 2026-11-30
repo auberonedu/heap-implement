@@ -38,8 +38,11 @@ public class Heap {
     }
 
     public Heap(ArrayList<Integer> items) {
-        Collections.sort(items);
+        this.items = new ArrayList<Integer>();
+
         this.items.addAll(items);
+        Collections.sort(this.items);
+        
         this.size = items.size();
     }
 
