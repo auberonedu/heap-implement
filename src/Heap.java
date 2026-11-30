@@ -100,8 +100,6 @@ public class Heap {
                     index = 2 * index + 2;
                 }
         }
-        
-        size--;
 
         return popped;
     }
