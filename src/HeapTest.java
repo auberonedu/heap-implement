@@ -2,6 +2,7 @@ import static org.junit.Assert.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
@@ -52,5 +53,21 @@ public class HeapTest {
 
         assertEquals(0, val);
         assertEquals(7, testHeap.size());
+    }
+
+    @Test
+    public void testPopSingle() {
+        Heap testHeap = new Heap(new ArrayList<>(List.of(0)));
+        int val = testHeap.pop();
+
+        assertEquals(0, val);
+        assertEquals(0, testHeap.size());
+    }
+
+    @Test
+    public void testPopEmpty() {
+        Heap testHeap = new Heap();
+
+        assertThrows(NullPointerException.class, () -> testHeap.pop());
     }
 }

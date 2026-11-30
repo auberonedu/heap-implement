@@ -65,6 +65,10 @@ public class Heap {
     }
 
     public int pop() {
+        if (size == 0) {
+            throw new NullPointerException();
+        }
+
         // grab + remove last item
         int last = items.getLast();
 
