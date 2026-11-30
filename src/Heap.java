@@ -94,8 +94,7 @@ public class Heap {
 
                         // Update index
                         index = 2 * index + 1;
-                    }
-                } else {
+                    } else {
                     
                     // Swap values
                     Collections.swap(items, index, 2 * index + 2);
@@ -103,6 +102,7 @@ public class Heap {
                     // Update index
                     index = 2 * index + 2;
                 }
+            }
         }
 
         return popped;
@@ -110,7 +110,7 @@ public class Heap {
 
     public int peek() {
         if (size == 0) throw new NullPointerException();
-        
+
         return items.get(0);
     }
 
