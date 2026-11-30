@@ -8,19 +8,49 @@ import org.junit.jupiter.api.BeforeEach;
 
 public class HeapTest {
 
-    private Heap testHeap;
-
-    @BeforeEach
-    void setUp() {
-        ArrayList<Integer> list = new ArrayList<>(List.of(0, 1, 2, 3, 4, 5, 6));
-        testHeap = new Heap(list);
-    }
-
-
     @Test 
-    void testAddInteger() {
+    public void testAddIntegerLast() {
+        ArrayList<Integer> list = new ArrayList<>(List.of(0, 1, 2, 3, 4, 5, 6));
+        Heap testHeap = new Heap(list);
+
+        Heap testHeap2 = new Heap(new ArrayList<>(List.of(0, 1, 2, 3, 4, 5, 6, 7)));
+
         testHeap.add(7);
 
-        
+        assertEquals(testHeap.get(7), testHeap2.get(7));
+    }
+
+    @Test 
+    public void testAddIntegerFirst() {
+        ArrayList<Integer> list = new ArrayList<>(List.of(0, 1, 2, 3, 4, 5, 6));
+        Heap testHeap = new Heap(list);
+
+        Heap testHeap2 = new Heap(new ArrayList<>(List.of(-1, 0, 1, 2, 3, 4, 5, 6)));
+
+        testHeap.add(-1);
+
+        assertEquals(testHeap.get(0), testHeap2.get(0));
+    }
+
+    @Test 
+    public void testAddIntegerMiddle() {
+        ArrayList<Integer> list = new ArrayList<>(List.of(0, 1, 2, 3, 4, 5, 6));
+        Heap testHeap = new Heap(list);
+
+        Heap testHeap2 = new Heap(new ArrayList<>(List.of(0, 1, 2, 2, 4, 5, 6, 3)));
+
+        testHeap.add(2);
+
+        assertEquals(testHeap.get(3), testHeap2.get(3));
+        assertEquals(testHeap.get(7), testHeap2.get(7));
+    }
+
+    @Test
+    public void testPop() {
+        Heap testHeap = new Heap(new ArrayList<>(List.of(0, 1, 2, 3, 4, 5, 6, 7)));
+        int val = testHeap.pop();
+
+        assertEquals(0, val);
+        assertEquals(7, testHeap.size());
     }
 }
