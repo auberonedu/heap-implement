@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.Collections;
+
 /**
  * A min-heap. 
  * 
@@ -22,5 +25,104 @@
  *  - hold private instance variables
  */
 public class Heap {
+
+    // initialize size, arraylist
+    int size;
+    private ArrayList<Integer> items;
+
+    // constructors
+    public Heap() {
+        this.items = new ArrayList<Integer>();
+        this.size = 0;
+    }
+
+    public Heap(ArrayList<Integer> items) {
+        this.items = items;
+        this.size = items.size();
+    }
+
+    // methods
+
+    public int get(int index) {
+        return items.get(index);
+    }
+
+    public void add(int val) {
+        size++;
+        items.add(val);
+
+        int valIndex = size - 1;
+        int newIndex = (size - 1) / 2;
+
+        while (items.get(newIndex) > val) {
+
+            Collections.swap(items, valIndex, newIndex);
+
+            valIndex = newIndex;
+            newIndex = (valIndex - 1) / 2;
+            
+        }
+    }
+
+    public int pop() {
+        if (size == 0) {
+            throw new NullPointerException();
+        }
+
+        // grab + remove last item
+        int last = items.getLast();
+
+        // save popped val, move last item to top of heap
+        int popped = items.get(0);
+
+        items.removeLast();
+        size--;
+
+        if (size == 0) return popped;
+        
+        items.set(0, last);
+
+        int index = 0;
+
+        while ((2 * index + 1 < items.size() && last > items.get(2 * index + 1)) || 
+               (2 * index + 2 < items.size() && last > items.get(2 * index + 2))) {
+            
+                if (2 * index + 2 < items.size()) {
+                    if (items.get(2 * index + 1) < items.get(2 * index + 2)) {
+                        // Swap values
+                        Collections.swap(items, index, 2 * index + 1);
+
+                        // Update index
+                        index = 2 * index + 1;
+                    }
+                } else {
+                    
+                    // Swap values
+                    Collections.swap(items, index, 2 * index + 2);
+
+                    // Update index
+                    index = 2 * index + 2;
+                }
+        }
+
+        return popped;
+    }
+
+    public int peek() {
+        if (size == 0) throw new NullPointerException();
+        
+        return items.get(0);
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        if (size == 0) return true;
+
+        return false;
+    }
+
 
 }
