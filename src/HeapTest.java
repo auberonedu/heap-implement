@@ -91,4 +91,32 @@ public class HeapTest {
 
         assertThrows(NullPointerException.class, () -> testHeap.peek());
     }
+
+    @Test 
+    public void testSize() {
+        Heap testHeap = new Heap(new ArrayList<>(List.of(0, 1, 2, 3, 4, 5, 6, 7)));
+
+        assertEquals(8, testHeap.size());
+    }
+
+    @Test 
+    public void testSizeEmpty() {
+        Heap testHeap = new Heap();
+
+        assertEquals(0, testHeap.size());
+    }
+
+    @Test 
+    public void testIsEmptyFull() {
+        Heap testHeap = new Heap(new ArrayList<>(List.of(0, 1, 2, 3, 4, 5, 6, 7)));
+
+        assertEquals(false, testHeap.isEmpty());
+    }
+
+        @Test 
+    public void testIsEmpty() {
+        Heap testHeap = new Heap();
+
+        assertEquals(true, testHeap.isEmpty());
+    }
 }
