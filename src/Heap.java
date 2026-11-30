@@ -66,17 +66,29 @@ public class Heap {
 
     public int pop() {
         // grab + remove last item
-        int removed = items.getLast();
+        int last = items.getLast();
         items.removeLast();
 
         // save popped val, move last item to top of heap
         int popped = items.get(0);
-        items.add(0, removed);
+        items.add(0, last);
 
         int index = 0;
 
-        while (items.get(index) > items.get(2 * index + 1) || items.get(index) > items.get(2 * index + 2)) {
+        while ((items.get(2 * index + 1) != null && last > items.get(2 * index + 1)) || 
+               (items.get(2 * index + 2) != null && last > items.get(2 * index + 2))) {
             
+                if ((items.get(2 * index + 1) != null) && last > items.get(2 * index + 1)) {
+
+                    items.add(index, items.get(2 * index + 1));
+                    items.add(2 * index + 1, last);
+
+                } else if ((items.get(2 * index + 2) != null) && (last > items.get(2 * index + 1))) {
+                    
+                    items.add(index, items.get(2 * index + 2));
+                    items.add(2 * index + 2, last);
+                    
+                }
         }
         
 
