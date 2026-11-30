@@ -42,7 +42,7 @@ public class HeapRunner {
                 // TODO: Call your "add" method on the heap, passing in 'value'.
                 // TODO: Print message letting user know value was added
 
-                myHeap.add(value)
+                myHeap.add(value);
                 System.out.println("Value has been added.");
  
             } else if (choice.equals("p") || choice.equals("pop")) {
@@ -66,7 +66,7 @@ public class HeapRunner {
                 // TODO: Call your "isEmpty" method and print the result
 
                 System.out.println("Is it empty? " + myHeap.isEmpty());
-                
+
             } else if (choice.equals("q") || choice.equals("quit")) {
                 break;
 
