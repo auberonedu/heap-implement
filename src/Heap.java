@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 /**
  * A min-heap. 
@@ -37,7 +38,8 @@ public class Heap {
     }
 
     public Heap(ArrayList<Integer> items) {
-        this.items = items;
+        Collections.sort(items);
+        this.items.addAll(items);
         this.size = items.size();
     }
 
@@ -87,23 +89,24 @@ public class Heap {
         while ((2 * index + 1 < items.size() && last > items.get(2 * index + 1)) || 
                (2 * index + 2 < items.size() && last > items.get(2 * index + 2))) {
             
-                if (2 * index + 2 < items.size()) {
-                    if (items.get(2 * index + 1) < items.get(2 * index + 2)) {
-                        // Swap values
-                        Collections.swap(items, index, 2 * index + 1);
+                if (2 * index + 1 <= items.size()) {
 
-                        // Update index
-                        index = 2 * index + 1;
-                    } else {
-                    
                     // Swap values
-                    Collections.swap(items, index, 2 * index + 2);
+                    Collections.swap(items, index, 2 * index + 1);
 
                     // Update index
                     index = 2 * index + 2;
+                   
+                  
+                    
+                } else {
+                    // Swap values
+                    Collections.swap(items, index, 2 * index + 1);
+
+                    // Update index
+                    index = 2 * index + 1;
                 }
             }
-        }
 
         return popped;
     }
