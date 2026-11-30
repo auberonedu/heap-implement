@@ -20,7 +20,7 @@ public class HeapRunner {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        // TODO: Construct your Heap here.
+        Heap myHeap = new Heap();
 
         System.out.println("=== Heap Tester ===");
 
@@ -41,20 +41,31 @@ public class HeapRunner {
  
                 // TODO: Call your "add" method on the heap, passing in 'value'.
                 // TODO: Print message letting user know value was added
+
+                myHeap.add(value);
+                System.out.println("Value has been added.");
  
             } else if (choice.equals("p") || choice.equals("pop")) {
                 // TODO: Call your "pop" method and print the result.
                 // Properly handle the case of an empty heap!
 
+                System.out.println("Popped variable: " + myHeap.pop());
+
             } else if (choice.equals("k") || choice.equals("peek")) {
                 // TODO: Call your "peek" method and print the result
                 // Properly handle the case of an empty heap!
 
+                System.out.println("Peeked variable: " + myHeap.peek());
+
             } else if (choice.equals("s") || choice.equals("size")) {
                 // TODO: Call your "size" method and print the result
 
+                System.out.println("Size: " + myHeap.size());
+
             } else if (choice.equals("e") || choice.equals("empty")) {
                 // TODO: Call your "isEmpty" method and print the result
+
+                System.out.println("Is it empty? " + myHeap.isEmpty());
 
             } else if (choice.equals("q") || choice.equals("quit")) {
                 break;
