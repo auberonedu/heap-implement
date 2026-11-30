@@ -90,8 +90,26 @@ public class Heap {
                     
                 }
         }
+
+        size--;
         
 
         return popped;
     }
+
+    public int peek() {
+        return items.get(0);
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        if (size > 0) return true;
+
+        return false;
+    }
+
+
 }
